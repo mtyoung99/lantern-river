@@ -1,0 +1,21 @@
+{
+  "name": "Lantern River",
+  "short_name": "Lantern River",
+  "description": "A calm puzzle for phones: turn stones in a night river so paper lanterns drift home to their houses and light up the village. No timer, no losing.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a1128",
+  "theme_color": "#0f1834",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Daily River", "url": "./#daily", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
+    {"name": "Village", "url": "./#village", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]}
+  ]
+}

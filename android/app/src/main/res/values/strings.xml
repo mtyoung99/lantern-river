@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Lantern River</string>
+    <string name="daily">Daily</string>
+    <string name="daily_long">Daily River</string>
+    <string name="village">Village</string>
+    <string name="drift">Drift</string>
+</resources>

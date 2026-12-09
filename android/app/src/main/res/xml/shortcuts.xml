@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="daily" android:enabled="true" android:icon="@drawable/sc_daily"
+        android:shortcutShortLabel="@string/daily" android:shortcutLongLabel="@string/daily_long">
+        <intent android:action="android.intent.action.VIEW" android:data="lanternriver://daily"
+            android:targetPackage="io.github.mtyoung99.lanternriver"
+            android:targetClass="io.github.mtyoung99.lanternriver.MainActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="village" android:enabled="true" android:icon="@drawable/sc_village"
+        android:shortcutShortLabel="@string/village" android:shortcutLongLabel="@string/village">
+        <intent android:action="android.intent.action.VIEW" android:data="lanternriver://village"
+            android:targetPackage="io.github.mtyoung99.lanternriver"
+            android:targetClass="io.github.mtyoung99.lanternriver.MainActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="drift" android:enabled="true" android:icon="@drawable/sc_drift"
+        android:shortcutShortLabel="@string/drift" android:shortcutLongLabel="@string/drift">
+        <intent android:action="android.intent.action.VIEW" android:data="lanternriver://drift"
+            android:targetPackage="io.github.mtyoung99.lanternriver"
+            android:targetClass="io.github.mtyoung99.lanternriver.MainActivity" />
+    </shortcut>
+</shortcuts>

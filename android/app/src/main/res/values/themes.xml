@@ -1,0 +1,9 @@
+<resources>
+    <color name="ic_bg">#16285c</color>
+    <color name="night">#0A1128</color>
+    <style name="Theme.Lantern" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/night</item>
+        <item name="android:colorPrimary">@color/ic_bg</item>
+        <item name="android:colorAccent">#FFC65C</item>
+    </style>
+</resources>
