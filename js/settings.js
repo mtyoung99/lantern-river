@@ -11,7 +11,7 @@ const dur=s=>{s=Math.max(0,Math.round(s));if(s<60)return s+'s';const m=Math.floo
 
 /* ---------- options ---------- */
 // look: style of the river, symbols on lanterns (so colours never matter alone), show the turn count
-let OPT=Object.assign({style:'night',symbols:true,count:true},store.get('lr-style-v1',{}));
+let OPT=Object.assign({style:'night',symbols:true,count:true,bg:'',bgmove:true},store.get('lr-style-v1',{}));
 // sound: effects, music, river sounds, volume
 let SO=Object.assign({sfx:true,music:true,water:true,vol:.6,mute:false},store.get('lr-sound-v1',{}));
 // play: vibration, drift size, lessons seen
