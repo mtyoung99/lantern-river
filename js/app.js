@@ -9,7 +9,9 @@ const MODE_NAME={village:'Village',daily:'Daily River',drift:'Drift'};
 function applyStyle(){
   document.body.className='st-'+OPT.style;
   DR.setStyle(OPT.style);DR.setSymbols(OPT.symbols);
-  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=OPT.style==='dawn'?'#e9dcc0':OPT.style==='bold'?'#000000':'#0f1834';
+  // a chosen background (the same set as Solitaire's tables) sits behind the screens; the river keeps its own look
+  const edge=BACKDROP.set(OPT.bg,OPT.bgmove,OPT.style!=='dawn'),c=edge||(OPT.style==='dawn'?'#e9dcc0':OPT.style==='bold'?'#000000':'#0f1834');
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=c;BACKDROP.bars(c);
   drawIcons();if(G)hud();
 }
 function show(v){
@@ -312,8 +314,10 @@ function openStyle(){
   document.querySelectorAll('[data-so]').forEach(b=>b.setAttribute('aria-checked',SO[b.dataset.so]!==false));
   document.querySelectorAll('[data-opt]').forEach(b=>b.setAttribute('aria-checked',!!OPT[b.dataset.opt]));
   document.querySelectorAll('[data-play]').forEach(b=>b.setAttribute('aria-checked',!!PLAY[b.dataset.play]));
-  $('vol').value=SO.vol;$('styleM').hidden=false;
+  drawBg();$('vol').value=SO.vol;$('styleM').hidden=false;
 }
+function drawBg(){BACKDROP.picker($('bgSet'),{value:OPT.bg,move:OPT.bgmove,night:OPT.style!=='dawn',orig:{name:'Original',bg:'radial-gradient(120% 80% at 50% 15%,var(--bg1),var(--bg2))'},accent:'var(--acc)',swClass:'sw',rowClass:'row',
+  onChange:(v,mv)=>{OPT.bg=v;OPT.bgmove=mv;saveOPT();applyStyle();drawBg();SND.tap()}})}
 $('hStyle').addEventListener('click',()=>{SND.init();openStyle()});$('gStyle').addEventListener('click',()=>{SND.init();openStyle()});
 $('stChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;OPT.style=b.dataset.k;saveOPT();applyStyle();openStyle();SND.tap();if(view==='map')drawMap()});
 document.querySelectorAll('[data-so]').forEach(b=>b.addEventListener('click',()=>{SND.init();const k=b.dataset.so;SO[k]=SO[k]===false;saveSO();SND.apply();b.setAttribute('aria-checked',SO[k]);if(k==='sfx')SND.test()}));

@@ -26,6 +26,9 @@ body.st-dusk{--bg1:#3d2452;--bg2:#120a1c;--card:#2b1a3a;--card2:#3a2550;--cmute:
 body.st-jade{--bg1:#134a42;--bg2:#051614;--card:#12332e;--card2:#1b4740;--cmute:#a7cfc4;--acc:#ffd27a}
 body.st-dawn{color-scheme:light;--bg1:#f4ead3;--bg2:#dcc9a3;--ink:#2d2a3e;--mute:rgba(45,42,62,.72);--card:#fffaf0;--card2:#f3e8d2;--cink:#2d2a3e;--cmute:#6b6578;--cline:rgba(0,0,0,.1);--btn:rgba(0,0,0,.07);--acc:#d9822b;--acci:#fff}
 body.st-bold{--bg1:#000;--bg2:#000;--card:#111;--card2:#222;--cmute:#ddd;--mute:#eee;--cline:rgba(255,255,255,.4);--btn:rgba(255,255,255,.18);--acc:#ffd23f}
+/* a chosen background (Style > Background) behind the Daybreak look: text and buttons straight on it turn light */
+[data-bdx] body.st-dawn{--ink:#f5f0e2;--mute:rgba(245,240,226,.78);--btn:rgba(255,255,255,.14)}
+[data-bdx] body.st-dawn :is(.mcard,.sheet,.tile,.card,textarea){--ink:#2d2a3e;--mute:rgba(45,42,62,.72);--btn:rgba(0,0,0,.07);color:var(--cink)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
@@ -220,6 +223,8 @@ textarea{width:100%;min-height:120px;font:14px/1.4 ui-monospace,monospace;border
   <h2>Style</h2>
   <div class="lbl">Look</div>
   <div class="chips" id="stChips"></div>
+  <div class="lbl">Background</div>
+  <div id="bgSet"></div>
   <div class="lbl">Sound</div>
   <div class="row"><span>Music</span><button class="sw" role="switch" data-so="music" aria-label="Music"></button></div>
   <div class="row"><span>River sounds</span><button class="sw" role="switch" data-so="water" aria-label="River sounds"></button></div>
@@ -267,6 +272,7 @@ textarea{width:100%;min-height:120px;font:14px/1.4 ui-monospace,monospace;border
   <div class="pair"><button class="big soft" id="endBack"></button><button class="big" id="endNext"></button></div>
 </div></div>
 
+<script src="js/backdrop.js"></script>
 <script src="js/settings.js"></script>
 <script src="js/river.js"></script>
 <script src="js/levels.js"></script>
